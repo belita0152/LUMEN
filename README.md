@@ -37,33 +37,39 @@ waveform and the classifier is trained on the denoised signal, end to end.
 ## Repository layout
 
 ```
-lumen/
-  models/
-    dunet.py          Denoising U-Net
-    fbank.py          batched, differentiable Kaldi log-mel front-end
-    ast.py            AST encoder with per-view stride / projection / position embedding
-    pooling.py        view tails (attentive statistics pooling) and MLP head
-    lumen.py          LUMEN model and LumenConfig
-  data/
-    snuch.py          SNUCH segment dataset (5 classes)
-    icbhi.py          ICBHI 2017 manifest and dataset (4 classes)
-    splits.py         fold manifest and balanced train/validation split
-    noise_bank.py     noise bank loader and fold checks
-    noise_extraction.py   background-clip extraction shared by the bank builders
-    audio.py          waveform loading, RMS normalisation, repeat padding
-  losses.py           classification + reconstruction loss
-  metrics.py          macro metrics, ICBHI score, AUROC / AUPRC, report tables
-  operating_point.py  validation-tuned per-class decision bias
-  optim.py            parameter groups and cosine schedule
-  trainer.py          training / evaluation loop
-  cli.py              shared command-line options
-scripts/
-  train_snuch.py              train / evaluate on SNUCH
-  train_icbhi.py              train / evaluate on ICBHI 2017
-  prepare_icbhi.py            ICBHI raw data → manifest + 10 s segments
-  build_noise_bank_snuch.py   noise bank from SNUCH training recordings
-  build_noise_bank_icbhi.py   noise bank from ICBHI training recordings
-tests/                        CPU unit tests
+├── lumen/
+│   ├── models/
+│   │   ├── dunet.py                # Denoising U-Net
+│   │   ├── fbank.py                # batched, differentiable Kaldi log-mel front-end
+│   │   ├── ast.py                  # AST encoder with per-view stride / projection / position embedding
+│   │   ├── pooling.py              # view tails (attentive statistics pooling) and MLP head
+│   │   └── lumen.py                # LUMEN model and LumenConfig
+│   ├── data/
+│   │   ├── snuch.py                # SNUCH segment dataset (5 classes)
+│   │   ├── icbhi.py                # ICBHI 2017 manifest and dataset (4 classes)
+│   │   ├── splits.py               # fold manifest and balanced train/validation split
+│   │   ├── noise_bank.py           # noise bank loader and fold checks
+│   │   ├── noise_extraction.py     # background-clip extraction shared by the bank builders
+│   │   └── audio.py                # waveform loading, RMS normalisation, repeat padding
+│   ├── losses.py                   # classification + reconstruction loss
+│   ├── metrics.py                  # macro metrics, ICBHI score, AUROC / AUPRC, report tables
+│   ├── operating_point.py          # validation-tuned per-class decision bias
+│   ├── optim.py                    # parameter groups and cosine schedule
+│   ├── signal.py                   # noise mixing at a given SNR, SI-SDR
+│   ├── trainer.py                  # training / evaluation loop
+│   └── cli.py                      # shared command-line options
+├── scripts/
+│   ├── train_snuch.py              # train / evaluate on SNUCH
+│   ├── train_icbhi.py              # train / evaluate on ICBHI 2017
+│   ├── prepare_icbhi.py            # ICBHI raw data → manifest + 10 s segments
+│   ├── build_noise_bank_snuch.py   # noise bank from SNUCH training recordings
+│   └── build_noise_bank_icbhi.py   # noise bank from ICBHI training recordings
+├── tests/
+│   ├── test_model.py               # model shapes, checkpoint key layout, fbank vs torchaudio
+│   └── test_pipeline.py            # splits, labels, metrics, operating point
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 ```
 
 ## Installation
