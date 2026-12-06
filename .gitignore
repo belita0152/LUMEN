@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Data, weights and results never go into the repository
+data/
+pretrained/
+runs/
+*.wav
+*.npz
+*.npy
+*.pt
+*.pth
+*.xlsx
+*.csv

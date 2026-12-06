@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumen"
+version = "1.0.0"
+description = "LUMEN: LUng sound Multi-resolution ENcoder"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+    "pandas",
+    "soundfile",
+    "librosa",
+    "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = ["flake8", "pytest"]
+
+[tool.setuptools.packages.find]
+include = ["lumen*"]
