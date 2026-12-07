@@ -210,18 +210,8 @@ with torch.no_grad():
     denoised, logits = model(waveform)
 ```
 
-## Tests
-
-```bash
-pip install pytest
-pytest tests
-```
-
 ## Acknowledgements
 
 - [AST: Audio Spectrogram Transformer](https://github.com/YuanGongND/ast) for the pretrained encoder.
 - [ICBHI 2017 Respiratory Sound Database](https://bhichallenge.med.auth.gr/ICBHI_2017_Challenge).
 
-## Citation
-
-To be added.
