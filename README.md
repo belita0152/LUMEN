@@ -1,11 +1,9 @@
-# LUMEN: LUng sound Multi-resolution ENcoder
+# LUMEN: pediatric respiratory sound classification by matching time-frequency resolution to sound type
 
-Adventitious lung sound classification that matches the time-frequency
-resolution to the sound type. Continuous sounds (wheeze, rhonchi, stridor)
-are narrow in frequency and long in time; discontinuous sounds (crackles)
-are short broadband bursts. LUMEN looks at the same recording through three
-spectrogram views with different resolutions and classifies them jointly,
-after a learned denoiser has removed background noise.
+## Abstract
+
+청진은 소아 호흡기 질환의 첫 검사이며, 이상 호흡음은 종류마다 시사하는 병변이 달라 진단 결정의 근거가 된다.  현재 분류 모델은 단일 시간–주파수 해상도를 사용하고 주로 벤치마크 종합 점수로 평가되어, 클래스별 성능과 외부 성능이 충분히 검증되지 않고 있다. 이를 해결하기 위해 우리는 깨끗한 참조 녹음 없이 학습하는 denoising U-Net과 호흡음 유형에 맞춘 세 가지 시간–주파수 해상도를 결합한 LUMEN을 제안한다. LUMEN은 서울대학교어린이병원의 5,628개 호흡 주기로 개발하였고, 보라매병원의 3,327개 호흡 주기로 외부 검증하였으며, ICBHI 2017에서 평가하였다. LUMEN은 내부 평가의 macro AUROC(0.880), macro AUPRC(0.559), ICBHI score(72.5%)가 모든 baseline보다 유의하게 높았고 보정 오차가 가장 낮았다. 외부 검증에서는 5개 지표 중 4개에서 가장 높았고, benchmark에서는 ICBHI score가 가장 높았다. 모든 클래스에 맞는 단일 창 길이는 없었으며, 이는 여러 해상도가 상호 보완적임을 시사한다. 이를 통해 LUMEN은 호흡음만으로 여러 이상음 종류에 걸쳐 판별력 있고 잘 보정된 예측을 제공하여, 소아 디지털 청진에 활용될 수 있다.
+
 
 ## Overview
 
